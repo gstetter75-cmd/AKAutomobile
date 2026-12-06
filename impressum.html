@@ -3,28 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E1726">
   <title>Impressum — AK Automobile</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <style>
-    .legal-page { padding: 120px 0 80px; min-height: 100vh; }
-    .legal-page h1 { font-size: 2rem; font-weight: 800; margin-bottom: 24px; color: var(--gray-900); }
-    .legal-page h2 { font-size: 1.2rem; font-weight: 700; margin: 24px 0 8px; color: var(--gray-900); }
-    .legal-page p, .legal-page li { color: var(--gray-700); line-height: 1.8; margin-bottom: 8px; }
-    .legal-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px; color: var(--accent); font-weight: 600; }
-  </style>
 </head>
 <body>
-  <nav class="navbar scrolled" style="box-shadow: var(--shadow-md);">
+  <nav class="navbar scrolled">
     <div class="nav-container">
-      <a href="index.html" class="nav-logo">
-        <img src="favicon.svg" alt="" width="36" height="36">
-        AK Automobile
+      <a href="index.html" class="nav-logo" aria-label="AK Automobile – zur Startseite">
+        <img src="assets/logo.svg" alt="AK Automobile" width="191" height="40" class="nav-logo-img">
       </a>
+      <div class="nav-actions" style="margin-left:auto">
+        <a href="index.html#contact" class="btn btn-primary btn-sm">Kontakt</a>
+      </div>
     </div>
   </nav>
 
@@ -80,5 +73,13 @@
       </p>
     </div>
   </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:32px;display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between">
+        <span>&copy; 2026 AK Automobile · Hauptstraße 12 · 31020 Salzhemmendorf</span>
+        <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

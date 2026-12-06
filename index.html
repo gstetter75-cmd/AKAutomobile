@@ -3,48 +3,43 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>AK Automobile — Ihr Gebrauchtwagen-Experte in Salzhemmendorf</title>
-  <meta name="description" content="AK Automobile — Ihr zuverlässiger Gebrauchtwagenhändler in 31020 Salzhemmendorf. Geprüfte Qualität, faire Preise, 12 Monate Garantie.">
-  <meta name="theme-color" content="#1B3A5C">
-  <link rel="canonical" href="https://gstetter75-cmd.github.io/AKAutomobile/">
+  <title>Gebrauchtwagen Salzhemmendorf | AK Automobile – geprüft, mit Garantie</title>
+  <meta name="description" content="AK Automobile in 31020 Salzhemmendorf: geprüfte Gebrauchtwagen mit 12 Monaten Garantie, faire Festpreise, Finanzierung ab kleinen Raten und kostenlose Ankauf-Bewertung Ihres Autos.">
+  <meta name="theme-color" content="#0E1726">
+  <link rel="canonical" href="https://ak-automobile.netlify.app/">
 
-  <!-- Favicon -->
+  <!-- Favicon / App-Icon -->
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="favicon.svg">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="AK Automobile">
-  <meta property="og:title" content="AK Automobile — Ihr Gebrauchtwagen-Experte">
-  <meta property="og:description" content="Geprüfte Gebrauchtwagen zu fairen Preisen in Salzhemmendorf. Mit Garantie und Vollprüfung.">
+  <meta property="og:title" content="AK Automobile – Gebrauchtwagen in Salzhemmendorf">
+  <meta property="og:description" content="Geprüfte Gebrauchtwagen mit Garantie, Finanzierung und fairem Ankauf – persönlich beraten in Salzhemmendorf.">
   <meta property="og:image" content="https://images.pexels.com/photos/7144199/pexels-photo-7144199.jpeg?auto=compress&cs=tinysrgb&w=1200&h=630&fit=crop">
-  <meta property="og:url" content="https://gstetter75-cmd.github.io/AKAutomobile/">
+  <meta property="og:url" content="https://ak-automobile.netlify.app/">
   <meta property="og:locale" content="de_DE">
   <meta property="og:locale:alternate" content="en_US">
 
-  <!-- Preload Hero Image -->
-  <link rel="preload" as="image" href="https://images.pexels.com/photos/7144199/pexels-photo-7144199.jpeg?auto=compress&cs=tinysrgb&w=800">
+  <!-- Schriften lokal (DSGVO: keine Verbindung zu Google Fonts) -->
+  <link rel="preload" href="assets/fonts/archivo-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="https://images.pexels.com/photos/7144199/pexels-photo-7144199.jpeg?auto=compress&cs=tinysrgb&w=1600">
 
-  <!-- Fonts -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-  <!-- Analytics (Plausible — DSGVO-konform, kein Cookie nötig) -->
-  <!-- Uncomment when you have a Plausible account:
-  <script defer data-domain="gstetter75-cmd.github.io/AKAutomobile" src="https://plausible.io/js/script.js"></script>
-  -->
-
-  <!-- Styles -->
   <link rel="stylesheet" href="css/styles.css">
 
-  <!-- Schema.org -->
+  <!-- Schema.org: Autohändler -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "AutoDealer",
     "name": "AK Automobile",
-    "description": "Ihr zuverlässiger Gebrauchtwagenhändler in Salzhemmendorf",
-    "url": "https://gstetter75-cmd.github.io/AKAutomobile/",
+    "description": "Gebrauchtwagenhändler in Salzhemmendorf: geprüfte Fahrzeuge mit Garantie, Finanzierung und Autoankauf.",
+    "url": "https://ak-automobile.netlify.app/",
+    "logo": "https://ak-automobile.netlify.app/assets/logo.svg",
+    "image": "https://images.pexels.com/photos/7144199/pexels-photo-7144199.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "priceRange": "€€",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Hauptstraße 12",
@@ -53,43 +48,65 @@
       "addressRegion": "Niedersachsen",
       "addressCountry": "DE"
     },
+    "geo": { "@type": "GeoCoordinates", "latitude": 52.0667, "longitude": 9.5917 },
+    "areaServed": ["Salzhemmendorf", "Hameln", "Bad Münder", "Coppenbrügge", "Elze", "Alfeld", "Hildesheim"],
     "telephone": "+49 5153 123456",
     "email": "info@ak-automobile.de",
     "openingHours": ["Mo-Fr 09:00-18:00", "Sa 10:00-14:00"]
   }
   </script>
+  <!-- Schema.org: Häufige Fragen -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {"@type": "Question", "name": "Bekomme ich auf jedes Fahrzeug Garantie?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Auf jedes Fahrzeug erhalten Sie 12 Monate Garantie. Die genauen Bedingungen erklären wir Ihnen gerne persönlich."}},
+      {"@type": "Question", "name": "Kann ich mein altes Auto in Zahlung geben?", "acceptedAnswer": {"@type": "Answer", "text": "Ja. Wir bewerten Ihr Fahrzeug kostenlos und verrechnen den Betrag direkt mit Ihrem neuen Auto."}},
+      {"@type": "Question", "name": "Ist eine Finanzierung möglich?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, mit Laufzeiten von 24 bis 72 Monaten, auch ohne Anzahlung. Die Prüfung erfolgt über unsere Partnerbank."}},
+      {"@type": "Question", "name": "Kann ich eine Probefahrt machen?", "acceptedAnswer": {"@type": "Answer", "text": "Selbstverständlich. Vereinbaren Sie einfach telefonisch, per WhatsApp oder über das Kontaktformular einen Termin."}},
+      {"@type": "Question", "name": "Liefern Sie das Auto auch nach Hause?", "acceptedAnswer": {"@type": "Answer", "text": "Ja, auf Wunsch liefern wir Ihr Fahrzeug zugelassen bis vor Ihre Haustür."}}
+    ]
+  }
+  </script>
 </head>
 <body>
-  <!-- Skip Link -->
   <a href="#main" class="skip-link">Zum Inhalt springen</a>
-
-  <!-- Aria Live Region -->
   <div id="ariaLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
+  <!-- Infoleiste -->
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="topbar-item"><svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg> Hauptstraße 12, 31020 Salzhemmendorf</span>
+      <span class="topbar-item topbar-hours"><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg> <span data-i18n="topbar.hours">Mo–Fr 9–18 Uhr · Sa 10–14 Uhr</span></span>
+      <a class="topbar-item topbar-phone" href="tel:+495153123456"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 05153 123456</a>
+    </div>
+  </div>
+
   <!-- Navigation -->
-  <nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <nav class="navbar" id="navbar" role="navigation" aria-label="Hauptnavigation">
     <div class="nav-container">
-      <a href="#" class="nav-logo">
-        <img src="favicon.svg" alt="" width="36" height="36">
-        AK Automobile
+      <a href="#hero" class="nav-logo" aria-label="AK Automobile – zur Startseite">
+        <img src="assets/logo.svg" alt="AK Automobile" width="191" height="40" class="nav-logo-img">
       </a>
 
       <ul class="nav-links" id="navLinks">
-        <li><a href="#hero" class="nav-link active" data-i18n="nav.home">Start</a></li>
-        <li><a href="#about" class="nav-link" data-i18n="nav.about">Über uns</a></li>
         <li><a href="#vehicles" class="nav-link" data-i18n="nav.vehicles">Fahrzeuge</a></li>
-        <li><a href="#benefits" class="nav-link" data-i18n="nav.benefits">Vorteile</a></li>
-        <li><a href="#reviews" class="nav-link" data-i18n="nav.reviews">Bewertungen</a></li>
         <li><a href="#selling" class="nav-link" data-i18n="nav.selling">Auto verkaufen</a></li>
-        <li><a href="#contact" class="nav-link" data-i18n="nav.contact">Kontakt</a></li>
+        <li><a href="#finance" class="nav-link" data-i18n="nav.finance">Finanzierung</a></li>
+        <li><a href="#about" class="nav-link" data-i18n="nav.about">Über uns</a></li>
+        <li><a href="#reviews" class="nav-link" data-i18n="nav.reviews">Bewertungen</a></li>
+        <li><a href="#faq" class="nav-link" data-i18n="nav.faq">FAQ</a></li>
+        <li class="nav-links-cta"><a href="#contact" class="nav-link btn btn-primary btn-sm" data-i18n="nav.contact">Kontakt</a></li>
       </ul>
 
       <div class="nav-actions">
+        <a href="tel:+495153123456" class="nav-phone" aria-label="Anrufen: 05153 123456">
+          <svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg><span>05153 123456</span>
+        </a>
         <button class="lang-toggle" id="langToggle" aria-label="Switch to English">EN</button>
-        <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">
-          <span></span>
-          <span></span>
-          <span></span>
+        <button class="nav-toggle" id="navToggle" aria-label="Menü" aria-expanded="false">
+          <span></span><span></span><span></span>
         </button>
       </div>
     </div>
@@ -98,20 +115,27 @@
   <main id="main">
     <!-- Hero -->
     <section class="hero" id="hero">
-      <div class="hero-container">
+      <div class="hero-bg" aria-hidden="true">
+        <img src="https://images.pexels.com/photos/7144199/pexels-photo-7144199.jpeg?auto=compress&cs=tinysrgb&w=1600" alt="" width="1600" height="1067" fetchpriority="high">
+      </div>
+      <div class="container hero-container">
         <div class="hero-content">
+          <span class="hero-eyebrow"><span class="dot"></span> <span data-i18n="hero.eyebrow">Ihr Gebrauchtwagenhändler im Weserbergland</span></span>
           <h1 class="hero-headline">
-            <span data-i18n="hero.headline1">Ihr zuverlässiger</span><br>
-            <span data-i18n="hero.headline2">Gebrauchtwagen-<span class="text-accent">Experte</span></span>
+            <span data-i18n="hero.headline1">Gebrauchtwagen,</span><br>
+            <span data-i18n="hero.headline2">denen Sie <span class="text-accent">vertrauen</span> können.</span>
           </h1>
-          <p class="hero-subline" data-i18n="hero.subline">Qualitäts-Gebrauchtwagen zu fairen Preisen — mit Garantie und Vollprüfung</p>
-          <div class="hero-buttons">
-            <a href="#vehicles" class="btn btn-primary" data-i18n="hero.btn.vehicles">Fahrzeuge ansehen</a>
-            <a href="#contact" class="btn btn-white" data-i18n="hero.btn.contact">Kontakt aufnehmen</a>
-          </div>
+          <p class="hero-subline" data-i18n="hero.subline">Jedes Auto geprüft, aufbereitet und mit 12 Monaten Garantie. Faire Festpreise, ehrliche Beratung – und auf Wunsch nehmen wir Ihr altes Auto direkt in Zahlung.</p>
+
+          <ul class="hero-trust">
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="hero.trust1">12 Monate Garantie</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="hero.trust2">Finanzierung ab 0 € Anzahlung</span></li>
+            <li><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg> <span data-i18n="hero.trust3">Inzahlungnahme</span></li>
+          </ul>
+
           <div class="hero-stats">
             <div class="hero-stat">
-              <div class="hero-stat-number" data-target="14">0</div>
+              <div class="hero-stat-number" data-target="14" id="statStock">0</div>
               <div class="hero-stat-label" data-i18n="hero.stat1.label">Fahrzeuge auf Lager</div>
             </div>
             <div class="hero-stat">
@@ -124,65 +148,104 @@
             </div>
           </div>
         </div>
-        <div class="hero-image">
-          <img src="https://images.pexels.com/photos/7144199/pexels-photo-7144199.jpeg?auto=compress&cs=tinysrgb&w=800"
-               alt="Gebrauchtwagen bei AK Automobile"
-               width="800" height="533" loading="eager">
+
+        <!-- Schnellsuche -->
+        <form class="quicksearch" id="quickSearch" aria-labelledby="qsTitle">
+          <div class="quicksearch-tabs" role="tablist">
+            <button type="button" class="qs-tab active" role="tab" aria-selected="true" data-i18n="qs.tab.buy">Auto kaufen</button>
+            <a href="#selling" class="qs-tab" role="tab" aria-selected="false" data-i18n="qs.tab.sell">Auto verkaufen</a>
+          </div>
+          <h2 class="quicksearch-title" id="qsTitle" data-i18n="qs.title">Finden Sie Ihr nächstes Auto</h2>
+          <div class="qs-grid">
+            <label class="qs-field">
+              <span data-i18n="qs.brand">Marke</span>
+              <select id="qsBrand" class="form-input"><option value="" data-i18n="qs.any">Alle</option></select>
+            </label>
+            <label class="qs-field">
+              <span data-i18n="qs.body">Fahrzeugtyp</span>
+              <select id="qsCategory" class="form-input">
+                <option value="all" data-i18n="qs.any">Alle</option>
+                <option value="kleinwagen" data-i18n="vehicles.filter.kleinwagen">Kleinwagen</option>
+                <option value="kompakt" data-i18n="vehicles.filter.kompakt">Kompakt</option>
+                <option value="mittelklasse" data-i18n="vehicles.filter.mittelklasse">Mittelklasse</option>
+                <option value="kombi" data-i18n="vehicles.filter.kombi">Kombi</option>
+                <option value="suv" data-i18n="vehicles.filter.suv">SUV</option>
+              </select>
+            </label>
+            <label class="qs-field">
+              <span data-i18n="qs.price">Preis bis</span>
+              <select id="qsPrice" class="form-input">
+                <option value="" data-i18n="qs.any">Alle</option>
+                <option value="10000">10.000 €</option>
+                <option value="15000">15.000 €</option>
+                <option value="20000">20.000 €</option>
+                <option value="25000">25.000 €</option>
+                <option value="30000">30.000 €</option>
+                <option value="40000">40.000 €</option>
+              </select>
+            </label>
+            <label class="qs-field">
+              <span data-i18n="qs.fuel">Kraftstoff</span>
+              <select id="qsFuel" class="form-input">
+                <option value="" data-i18n="qs.any">Alle</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" id="qsSubmit">
+            <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+            <span id="qsCount">Fahrzeuge anzeigen</span>
+          </button>
+          <p class="qs-note"><svg class="ico" aria-hidden="true"><use href="#i-shield"/></svg> <span data-i18n="qs.note">Alle Preise sind Endpreise inkl. MwSt.</span></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Vorteile-Leiste -->
+    <section class="usp-strip" aria-label="Unsere Versprechen">
+      <div class="container usp-grid">
+        <div class="usp">
+          <svg class="usp-ico" aria-hidden="true"><use href="#i-shield"/></svg>
+          <div><strong data-i18n="usp.1.t">12 Monate Garantie</strong><span data-i18n="usp.1.d">auf jedes Fahrzeug</span></div>
+        </div>
+        <div class="usp">
+          <svg class="usp-ico" aria-hidden="true"><use href="#i-search"/></svg>
+          <div><strong data-i18n="usp.2.t">Geprüft &amp; aufbereitet</strong><span data-i18n="usp.2.d">mit frischem Service</span></div>
+        </div>
+        <div class="usp">
+          <svg class="usp-ico" aria-hidden="true"><use href="#i-euro"/></svg>
+          <div><strong data-i18n="usp.3.t">Faire Festpreise</strong><span data-i18n="usp.3.d">ohne Verhandlungsstress</span></div>
+        </div>
+        <div class="usp">
+          <svg class="usp-ico" aria-hidden="true"><use href="#i-truck"/></svg>
+          <div><strong data-i18n="usp.4.t">Lieferung bis vor die Tür</strong><span data-i18n="usp.4.d">auf Wunsch zugelassen</span></div>
         </div>
       </div>
     </section>
 
-    <!-- About -->
-    <section class="about" id="about">
+    <!-- Fahrzeuge -->
+    <section class="vehicles section" id="vehicles">
       <div class="container">
-        <div class="about-grid">
-          <div class="about-text">
-            <span class="section-tag fade-up" data-i18n="about.tag">Über uns</span>
-            <h2 class="section-title fade-up" data-i18n="about.title">Wer wir <span class="text-accent">sind</span></h2>
-            <p class="fade-up" data-i18n="about.text1">AK Automobile ist Ihr zuverlässiger Gebrauchtwagenhändler in Salzhemmendorf. Als Familienbetrieb stehen wir für ehrliche Beratung, faire Preise und Qualität, auf die Sie sich verlassen können.</p>
-            <p class="fade-up" data-i18n="about.text2">Jedes Fahrzeug in unserem Bestand wird gründlich geprüft, professionell aufbereitet und kommt mit einer transparenten Fahrzeughistorie. Wir glauben, dass der Gebrauchtwagenkauf ein sicheres, stressfreies Erlebnis sein sollte.</p>
-            <p class="fade-up" data-i18n="about.text3">Ob Sie Ihr erstes Auto suchen, ein praktisches Familienfahrzeug oder einen zuverlässigen Alltagswagen — wir finden das richtige Auto für Sie.</p>
-            <div class="about-values">
-              <div class="about-value fade-up">
-                <div class="about-value-icon">&#x2714;</div>
-                <span data-i18n="about.value1">Ehrliche Beratung</span>
-              </div>
-              <div class="about-value fade-up">
-                <div class="about-value-icon">&#x1F50D;</div>
-                <span data-i18n="about.value2">Geprüfte Qualität</span>
-              </div>
-              <div class="about-value fade-up">
-                <div class="about-value-icon">&#x1F4B0;</div>
-                <span data-i18n="about.value3">Faire Preise</span>
-              </div>
-              <div class="about-value fade-up">
-                <div class="about-value-icon">&#x1F527;</div>
-                <span data-i18n="about.value4">Rundum-Service</span>
-              </div>
-            </div>
+        <div class="section-header section-header-split">
+          <div>
+            <span class="section-tag fade-up" data-i18n="vehicles.tag">Unser Bestand</span>
+            <h2 class="section-title fade-up" data-i18n="vehicles.title">Aktuelle <span class="text-accent">Fahrzeuge</span></h2>
+            <p class="section-subtitle fade-up" data-i18n="vehicles.subtitle">Alle Fahrzeuge sind geprüft, aufbereitet und sofort verfügbar</p>
           </div>
-          <div class="about-image fade-up">
-            <img src="https://images.pexels.com/photos/29566906/pexels-photo-29566906.jpeg?auto=compress&cs=tinysrgb&w=700"
-                 alt="AK Automobile Standort" width="700" height="467" loading="lazy">
-            <div class="about-badge">
-              <span class="about-badge-number">15+</span>
-              <span class="about-badge-text" data-i18n="hero.stat3.label">Jahre Erfahrung</span>
-            </div>
+          <div class="vehicles-tools fade-up">
+            <label class="sort-field">
+              <span data-i18n="vehicles.sort">Sortieren</span>
+              <select id="vehicleSort" class="form-input">
+                <option value="new" data-i18n="vehicles.sort.new">Neueste zuerst</option>
+                <option value="price-asc" data-i18n="vehicles.sort.priceAsc">Preis aufsteigend</option>
+                <option value="price-desc" data-i18n="vehicles.sort.priceDesc">Preis absteigend</option>
+                <option value="km-asc" data-i18n="vehicles.sort.km">Kilometer aufsteigend</option>
+                <option value="year-desc" data-i18n="vehicles.sort.year">Baujahr (neueste)</option>
+              </select>
+            </label>
           </div>
         </div>
-      </div>
-    </section>
 
-    <!-- Vehicles -->
-    <section class="vehicles" id="vehicles">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag fade-up" data-i18n="vehicles.tag">Unser Bestand</span>
-          <h2 class="section-title fade-up" data-i18n="vehicles.title">Aktuelle <span class="text-accent">Fahrzeuge</span></h2>
-          <p class="section-subtitle fade-up" data-i18n="vehicles.subtitle">Alle Fahrzeuge sind geprüft, aufbereitet und sofort verfügbar</p>
-        </div>
-
-        <div class="filter-bar fade-up">
+        <div class="filter-bar fade-up" role="group" aria-label="Fahrzeugtyp filtern">
           <button class="filter-btn active" data-filter="all" data-i18n="vehicles.filter.all">Alle</button>
           <button class="filter-btn" data-filter="kleinwagen" data-i18n="vehicles.filter.kleinwagen">Kleinwagen</button>
           <button class="filter-btn" data-filter="kompakt" data-i18n="vehicles.filter.kompakt">Kompakt</button>
@@ -190,50 +253,186 @@
           <button class="filter-btn" data-filter="kombi" data-i18n="vehicles.filter.kombi">Kombi</button>
           <button class="filter-btn" data-filter="suv" data-i18n="vehicles.filter.suv">SUV</button>
         </div>
+        <div class="active-filters" id="activeFilters" hidden></div>
 
-        <div class="vehicles-grid" id="vehiclesGrid">
-          <!-- Cards are generated below from vehicleData -->
+        <div class="vehicles-grid" id="vehiclesGrid"></div>
+
+        <div class="vehicles-more fade-up">
+          <p data-i18n="vehicles.more">Nicht das Richtige dabei? Wir suchen Ihr Wunschauto für Sie – sagen Sie uns einfach, was Sie suchen.</p>
+          <a href="#contact" class="btn btn-outline" data-i18n="vehicles.more.btn">Suchauftrag aufgeben</a>
         </div>
       </div>
     </section>
 
-    <!-- Benefits -->
-    <section class="benefits" id="benefits">
+    <!-- Autoankauf -->
+    <section class="selling section" id="selling">
+      <div class="container selling-grid">
+        <div class="selling-intro">
+          <span class="section-tag section-tag-light fade-up" data-i18n="selling.tag">Autoankauf</span>
+          <h2 class="section-title fade-up" data-i18n="selling.title">Wir kaufen <span class="text-accent">Ihr Auto</span></h2>
+          <p class="selling-text fade-up" data-i18n="selling.text">Sie möchten Ihr Auto verkaufen? Wir bieten faire Marktpreise mit sofortiger Auszahlung. Keine langen Verhandlungen, keine versteckten Gebühren — einfach ein ehrliches Geschäft.</p>
+
+          <ol class="selling-steps">
+            <li class="selling-step fade-up">
+              <span class="selling-step-num">1</span>
+              <div>
+                <h3 class="selling-step-title" data-i18n="selling.step1.title">Kontakt aufnehmen</h3>
+                <p class="selling-step-desc" data-i18n="selling.step1.desc">Senden Sie uns Ihre Fahrzeugdaten über unser Kontaktformular oder rufen Sie uns an</p>
+              </div>
+            </li>
+            <li class="selling-step fade-up">
+              <span class="selling-step-num">2</span>
+              <div>
+                <h3 class="selling-step-title" data-i18n="selling.step2.title">Kostenlose Bewertung</h3>
+                <p class="selling-step-desc" data-i18n="selling.step2.desc">Wir begutachten Ihr Fahrzeug und machen Ihnen ein faires, transparentes Angebot</p>
+              </div>
+            </li>
+            <li class="selling-step fade-up">
+              <span class="selling-step-num">3</span>
+              <div>
+                <h3 class="selling-step-title" data-i18n="selling.step3.title">Sofortige Auszahlung</h3>
+                <p class="selling-step-desc" data-i18n="selling.step3.desc">Deal? Sie erhalten sofort Ihr Geld. Wir erledigen den gesamten Papierkram</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <form class="sell-form fade-up" id="sellForm" novalidate>
+          <h3 class="sell-form-title" data-i18n="sell.form.title">Kostenlose Bewertung anfragen</h3>
+          <p class="sell-form-sub" data-i18n="sell.form.sub">Dauert unter 1 Minute. Wir melden uns in der Regel noch am selben Tag.</p>
+          <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="sellBrand" data-i18n="sell.form.brand">Marke &amp; Modell</label>
+              <input id="sellBrand" name="car" class="form-input" required placeholder="z. B. VW Golf" data-i18n-placeholder="sell.form.brand.ph">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sellYear" data-i18n="sell.form.year">Erstzulassung</label>
+              <input id="sellYear" name="year" class="form-input" inputmode="numeric" placeholder="z. B. 2018" data-i18n-placeholder="sell.form.year.ph">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="sellKm" data-i18n="sell.form.km">Kilometerstand</label>
+              <input id="sellKm" name="mileage" class="form-input" inputmode="numeric" placeholder="z. B. 85.000" data-i18n-placeholder="sell.form.km.ph">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="sellName" data-i18n="contact.form.name">Name</label>
+              <input id="sellName" name="name" class="form-input" required autocomplete="name">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="sellContact" data-i18n="sell.form.contact">Telefon oder E-Mail</label>
+            <input id="sellContact" name="contact" class="form-input" required autocomplete="tel">
+          </div>
+          <button type="submit" class="btn btn-primary btn-block" data-i18n="selling.btn">Kostenlose Bewertung anfragen</button>
+          <p class="form-disclaimer"><span data-i18n="sell.form.privacy">Unverbindlich und kostenlos. Ihre Daten nutzen wir nur für Ihre Anfrage.</span> <a href="datenschutz.html" data-i18n="footer.link.privacy">Datenschutz</a></p>
+          <p class="form-status" id="sellStatus" role="status"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Finanzierung -->
+    <section class="finance section" id="finance">
+      <div class="container finance-grid">
+        <div>
+          <span class="section-tag fade-up" data-i18n="finance.tag">Finanzierung</span>
+          <h2 class="section-title fade-up" data-i18n="finance.title">Was darf Ihr Auto <span class="text-accent">im Monat</span> kosten?</h2>
+          <p class="section-subtitle fade-up" data-i18n="finance.text">Stellen Sie Ihre Wunschrate ein – wir zeigen Ihnen sofort, welche Fahrzeuge in Ihr Budget passen. Laufzeiten von 24 bis 72 Monaten, auch ohne Anzahlung.</p>
+          <ul class="check-list fade-up">
+            <li data-i18n="finance.point1">Schnelle Zusage über unsere Partnerbank</li>
+            <li data-i18n="finance.point2">Ihr Altfahrzeug als Anzahlung möglich</li>
+            <li data-i18n="finance.point3">Persönliche Beratung statt Kleingedrucktem</li>
+          </ul>
+        </div>
+        <div class="budget-card fade-up">
+          <label class="budget-label" for="budgetRate"><span data-i18n="finance.rate">Monatliche Rate</span> <output id="budgetRateOut">350 €</output></label>
+          <input type="range" id="budgetRate" min="100" max="700" step="10" value="350">
+          <label class="budget-label" for="budgetDown"><span data-i18n="finance.down">Anzahlung</span> <output id="budgetDownOut">0 €</output></label>
+          <input type="range" id="budgetDown" min="0" max="10000" step="500" value="0">
+          <div class="budget-term">
+            <span data-i18n="finance.term">Laufzeit</span>
+            <div class="budget-term-btns" role="group" aria-label="Laufzeit">
+              <button type="button" data-months="36">36</button>
+              <button type="button" data-months="48">48</button>
+              <button type="button" data-months="60" class="active">60</button>
+              <button type="button" data-months="72">72</button>
+            </div>
+          </div>
+          <div class="budget-result">
+            <span data-i18n="finance.result">Ihr Fahrzeugbudget</span>
+            <strong id="budgetResult">ca. 18.500 €</strong>
+            <small id="budgetMatches"></small>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="budgetShow" data-i18n="finance.show">Passende Fahrzeuge zeigen</button>
+          <p class="budget-note" data-i18n="finance.note">*Unverbindliche Beispielrechnung bei 4,99 % eff. Jahreszins. Bonität vorausgesetzt.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Über uns -->
+    <section class="about section" id="about">
+      <div class="container about-grid">
+        <div class="about-image fade-up">
+          <img src="https://images.pexels.com/photos/29566906/pexels-photo-29566906.jpeg?auto=compress&cs=tinysrgb&w=900"
+               alt="Fahrzeuge auf dem Hof von AK Automobile" width="900" height="600" loading="lazy">
+          <div class="about-badge">
+            <span class="about-badge-number">15+</span>
+            <span class="about-badge-text" data-i18n="hero.stat3.label">Jahre Erfahrung</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <span class="section-tag fade-up" data-i18n="about.tag">Über uns</span>
+          <h2 class="section-title fade-up" data-i18n="about.title">Wer wir <span class="text-accent">sind</span></h2>
+          <p class="fade-up" data-i18n="about.text1">AK Automobile ist Ihr zuverlässiger Gebrauchtwagenhändler in Salzhemmendorf. Als Familienbetrieb stehen wir für ehrliche Beratung, faire Preise und Qualität, auf die Sie sich verlassen können.</p>
+          <p class="fade-up" data-i18n="about.text2">Jedes Fahrzeug in unserem Bestand wird gründlich geprüft, professionell aufbereitet und kommt mit einer transparenten Fahrzeughistorie. Wir glauben, dass der Gebrauchtwagenkauf ein sicheres, stressfreies Erlebnis sein sollte.</p>
+          <p class="fade-up" data-i18n="about.text3">Ob Sie Ihr erstes Auto suchen, ein praktisches Familienfahrzeug oder einen zuverlässigen Alltagswagen — wir finden das richtige Auto für Sie.</p>
+          <div class="about-values">
+            <div class="about-value fade-up"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.value1">Ehrliche Beratung</span></div>
+            <div class="about-value fade-up"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.value2">Geprüfte Qualität</span></div>
+            <div class="about-value fade-up"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.value3">Faire Preise</span></div>
+            <div class="about-value fade-up"><svg class="ico" aria-hidden="true"><use href="#i-check"/></svg><span data-i18n="about.value4">Rundum-Service</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Vorteile -->
+    <section class="benefits section" id="benefits">
       <div class="container">
         <div class="section-header">
           <span class="section-tag fade-up" data-i18n="benefits.tag">Warum AK Automobile</span>
           <h2 class="section-title fade-up" data-i18n="benefits.title">Ihre <span class="text-accent">Vorteile</span></h2>
           <p class="section-subtitle fade-up" data-i18n="benefits.subtitle">Was uns von anderen unterscheidet</p>
         </div>
-
         <div class="benefits-grid">
           <div class="benefit-card fade-up">
-            <div class="benefit-icon">&#x1F50E;</div>
+            <svg class="benefit-icon" aria-hidden="true"><use href="#i-search"/></svg>
             <h3 class="benefit-title" data-i18n="benefits.inspection.title">Vollständige Prüfung</h3>
             <p class="benefit-desc" data-i18n="benefits.inspection.desc">Jedes Fahrzeug durchläuft eine umfassende Mehrpunkt-Inspektion vor der Auslieferung</p>
           </div>
           <div class="benefit-card fade-up">
-            <div class="benefit-icon">&#x1F6E1;</div>
+            <svg class="benefit-icon" aria-hidden="true"><use href="#i-shield"/></svg>
             <h3 class="benefit-title" data-i18n="benefits.warranty.title">Garantie inklusive</h3>
             <p class="benefit-desc" data-i18n="benefits.warranty.desc">12 Monate Garantie auf jedes Fahrzeug — für Ihre Sicherheit</p>
           </div>
           <div class="benefit-card fade-up">
-            <div class="benefit-icon">&#x1F4B3;</div>
+            <svg class="benefit-icon" aria-hidden="true"><use href="#i-card"/></svg>
             <h3 class="benefit-title" data-i18n="benefits.finance.title">Einfache Finanzierung</h3>
             <p class="benefit-desc" data-i18n="benefits.finance.desc">Flexible Finanzierungsmöglichkeiten mit günstigen Konditionen</p>
           </div>
           <div class="benefit-card fade-up">
-            <div class="benefit-icon">&#x1F504;</div>
+            <svg class="benefit-icon" aria-hidden="true"><use href="#i-swap"/></svg>
             <h3 class="benefit-title" data-i18n="benefits.tradein.title">Inzahlungnahme</h3>
             <p class="benefit-desc" data-i18n="benefits.tradein.desc">Wir nehmen Ihr aktuelles Fahrzeug zum fairen Marktwert in Zahlung</p>
           </div>
           <div class="benefit-card fade-up">
-            <div class="benefit-icon">&#x1F69A;</div>
+            <svg class="benefit-icon" aria-hidden="true"><use href="#i-truck"/></svg>
             <h3 class="benefit-title" data-i18n="benefits.delivery.title">Lieferservice</h3>
             <p class="benefit-desc" data-i18n="benefits.delivery.desc">Keine Abholmöglichkeit? Wir liefern Ihr neues Auto direkt zu Ihnen</p>
           </div>
           <div class="benefit-card fade-up">
-            <div class="benefit-icon">&#x1F91D;</div>
+            <svg class="benefit-icon" aria-hidden="true"><use href="#i-hand"/></svg>
             <h3 class="benefit-title" data-i18n="benefits.support.title">After-Sales Support</h3>
             <p class="benefit-desc" data-i18n="benefits.support.desc">Unser Service endet nicht mit dem Kauf — wir sind immer für Sie da</p>
           </div>
@@ -241,89 +440,90 @@
       </div>
     </section>
 
-    <!-- Reviews -->
-    <section class="reviews" id="reviews">
+    <!-- Bewertungen -->
+    <section class="reviews section" id="reviews">
       <div class="container">
         <div class="section-header">
           <span class="section-tag fade-up" data-i18n="reviews.tag">Kundenbewertungen</span>
           <h2 class="section-title fade-up" data-i18n="reviews.title">Was unsere Kunden <span class="text-accent">sagen</span></h2>
           <p class="section-subtitle fade-up" data-i18n="reviews.subtitle">Echte Erfahrungen von echten Kunden</p>
         </div>
-
         <div class="reviews-grid">
-          <div class="review-card fade-up">
-            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="review-text" data-i18n="reviews.1.text">Habe meinen Golf hier gekauft und bin total zufrieden. Ehrliche Beratung, kein Druck, und das Auto war genau wie beschrieben. Absolute Empfehlung!</p>
-            <div class="review-author">
+          <figure class="review-card fade-up">
+            <div class="review-stars" aria-label="5 von 5 Sternen">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="review-text" data-i18n="reviews.1.text">Habe meinen Golf hier gekauft und bin total zufrieden. Ehrliche Beratung, kein Druck, und das Auto war genau wie beschrieben. Absolute Empfehlung!</blockquote>
+            <figcaption class="review-author">
               <div class="review-avatar">TM</div>
               <div>
                 <div class="review-name" data-i18n="reviews.1.name">Thomas M.</div>
                 <div class="review-car" data-i18n="reviews.1.car">VW Golf — 2022</div>
               </div>
-            </div>
-          </div>
-          <div class="review-card fade-up">
-            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="review-text" data-i18n="reviews.2.text">Das Team von AK Automobile hat sich Zeit genommen, genau das zu finden, was ich gesucht habe. Fairer Preis und alles lief reibungslos.</p>
-            <div class="review-author">
+            </figcaption>
+          </figure>
+          <figure class="review-card fade-up">
+            <div class="review-stars" aria-label="5 von 5 Sternen">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="review-text" data-i18n="reviews.2.text">Das Team von AK Automobile hat sich Zeit genommen, genau das zu finden, was ich gesucht habe. Fairer Preis und alles lief reibungslos.</blockquote>
+            <figcaption class="review-author">
               <div class="review-avatar">SK</div>
               <div>
                 <div class="review-name" data-i18n="reviews.2.name">Sandra K.</div>
                 <div class="review-car" data-i18n="reviews.2.car">BMW 320d — 2021</div>
               </div>
-            </div>
-          </div>
-          <div class="review-card fade-up">
-            <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
-            <p class="review-text" data-i18n="reviews.3.text">Super Erfahrung von Anfang bis Ende. Das Auto war perfekt aufbereitet und die Finanzierung wurde schnell geregelt. Komme definitiv wieder!</p>
-            <div class="review-author">
+            </figcaption>
+          </figure>
+          <figure class="review-card fade-up">
+            <div class="review-stars" aria-label="5 von 5 Sternen">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+            <blockquote class="review-text" data-i18n="reviews.3.text">Super Erfahrung von Anfang bis Ende. Das Auto war perfekt aufbereitet und die Finanzierung wurde schnell geregelt. Komme definitiv wieder!</blockquote>
+            <figcaption class="review-author">
               <div class="review-avatar">MR</div>
               <div>
                 <div class="review-name" data-i18n="reviews.3.name">Michael R.</div>
                 <div class="review-car" data-i18n="reviews.3.car">Hyundai Tucson — 2022</div>
               </div>
-            </div>
-          </div>
+            </figcaption>
+          </figure>
         </div>
       </div>
     </section>
 
-    <!-- Sell Your Car -->
-    <section class="selling" id="selling">
-      <div class="container">
-        <div class="section-header">
-          <span class="section-tag fade-up" data-i18n="selling.tag">Autoankauf</span>
-          <h2 class="section-title fade-up" data-i18n="selling.title">Wir kaufen <span class="text-accent">Ihr Auto</span></h2>
-          <p class="section-subtitle fade-up" data-i18n="selling.subtitle">Schnell, fair und unkompliziert</p>
-        </div>
-        <p class="selling-text fade-up" data-i18n="selling.text">Sie möchten Ihr Auto verkaufen? Wir bieten faire Marktpreise mit sofortiger Auszahlung. Keine langen Verhandlungen, keine versteckten Gebühren — einfach ein ehrliches Geschäft.</p>
-
-        <div class="selling-steps">
-          <div class="selling-step fade-up">
-            <div class="selling-step-icon">&#x1F4DE;</div>
-            <h3 class="selling-step-title" data-i18n="selling.step1.title">1. Kontakt aufnehmen</h3>
-            <p class="selling-step-desc" data-i18n="selling.step1.desc">Senden Sie uns Ihre Fahrzeugdaten über unser Kontaktformular oder rufen Sie uns an</p>
-          </div>
-          <div class="selling-step fade-up">
-            <div class="selling-step-icon">&#x1F50D;</div>
-            <h3 class="selling-step-title" data-i18n="selling.step2.title">2. Kostenlose Bewertung</h3>
-            <p class="selling-step-desc" data-i18n="selling.step2.desc">Wir begutachten Ihr Fahrzeug und machen Ihnen ein faires, transparentes Angebot</p>
-          </div>
-          <div class="selling-step fade-up">
-            <div class="selling-step-icon">&#x1F4B0;</div>
-            <h3 class="selling-step-title" data-i18n="selling.step3.title">3. Sofortige Auszahlung</h3>
-            <p class="selling-step-desc" data-i18n="selling.step3.desc">Deal? Sie erhalten sofort Ihr Geld. Wir erledigen den gesamten Papierkram</p>
+    <!-- FAQ -->
+    <section class="faq section" id="faq">
+      <div class="container faq-grid">
+        <div>
+          <span class="section-tag fade-up" data-i18n="faq.tag">Gut zu wissen</span>
+          <h2 class="section-title fade-up" data-i18n="faq.title">Häufige <span class="text-accent">Fragen</span></h2>
+          <p class="section-subtitle fade-up" data-i18n="faq.text">Ihre Frage ist nicht dabei? Rufen Sie uns an oder schreiben Sie uns per WhatsApp – wir antworten schnell.</p>
+          <div class="faq-contact fade-up">
+            <a href="tel:+495153123456" class="btn btn-outline"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> 05153 123456</a>
           </div>
         </div>
-
-        <div class="selling-cta fade-up">
-          <a href="#contact" class="btn btn-white" data-i18n="selling.btn">Kostenlose Bewertung anfragen</a>
+        <div class="faq-list">
+          <details class="faq-item fade-up">
+            <summary data-i18n="faq.1.q">Bekomme ich auf jedes Fahrzeug Garantie?</summary>
+            <p data-i18n="faq.1.a">Ja. Auf jedes Fahrzeug erhalten Sie 12 Monate Garantie. Die genauen Bedingungen erklären wir Ihnen gerne persönlich.</p>
+          </details>
+          <details class="faq-item fade-up">
+            <summary data-i18n="faq.2.q">Kann ich mein altes Auto in Zahlung geben?</summary>
+            <p data-i18n="faq.2.a">Ja. Wir bewerten Ihr Fahrzeug kostenlos und verrechnen den Betrag direkt mit Ihrem neuen Auto.</p>
+          </details>
+          <details class="faq-item fade-up">
+            <summary data-i18n="faq.3.q">Ist eine Finanzierung möglich?</summary>
+            <p data-i18n="faq.3.a">Ja, mit Laufzeiten von 24 bis 72 Monaten, auch ohne Anzahlung. Die Prüfung erfolgt über unsere Partnerbank.</p>
+          </details>
+          <details class="faq-item fade-up">
+            <summary data-i18n="faq.4.q">Kann ich eine Probefahrt machen?</summary>
+            <p data-i18n="faq.4.a">Selbstverständlich. Vereinbaren Sie einfach telefonisch, per WhatsApp oder über das Kontaktformular einen Termin.</p>
+          </details>
+          <details class="faq-item fade-up">
+            <summary data-i18n="faq.5.q">Liefern Sie das Auto auch nach Hause?</summary>
+            <p data-i18n="faq.5.a">Ja, auf Wunsch liefern wir Ihr Fahrzeug zugelassen bis vor Ihre Haustür.</p>
+          </details>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
-    <section class="contact" id="contact">
+    <!-- Kontakt -->
+    <section class="contact section" id="contact">
       <div class="container">
         <div class="section-header">
           <span class="section-tag fade-up" data-i18n="contact.tag">Kontakt</span>
@@ -333,84 +533,88 @@
 
         <div class="contact-grid">
           <div class="contact-info fade-up">
-            <div class="contact-info-card">
-              <div class="contact-info-icon">&#x1F4CD;</div>
-              <div>
-                <div class="contact-info-label" data-i18n="contact.address.label">Adresse</div>
-                <div class="contact-info-value">Hauptstraße 12<br>31020 Salzhemmendorf</div>
+            <div class="contact-cards">
+              <div class="contact-info-card">
+                <svg class="contact-info-icon" aria-hidden="true"><use href="#i-pin"/></svg>
+                <div>
+                  <div class="contact-info-label" data-i18n="contact.address.label">Adresse</div>
+                  <div class="contact-info-value">Hauptstraße 12<br>31020 Salzhemmendorf</div>
+                </div>
               </div>
-            </div>
-            <div class="contact-info-card">
-              <div class="contact-info-icon">&#x1F4DE;</div>
-              <div>
-                <div class="contact-info-label" data-i18n="contact.phone.label">Telefon</div>
-                <div class="contact-info-value"><a href="tel:+495153123456">+49 5153 123456</a></div>
+              <div class="contact-info-card">
+                <svg class="contact-info-icon" aria-hidden="true"><use href="#i-phone"/></svg>
+                <div>
+                  <div class="contact-info-label" data-i18n="contact.phone.label">Telefon</div>
+                  <div class="contact-info-value"><a href="tel:+495153123456">+49 5153 123456</a></div>
+                </div>
               </div>
-            </div>
-            <div class="contact-info-card">
-              <div class="contact-info-icon">&#x2709;</div>
-              <div>
-                <div class="contact-info-label" data-i18n="contact.email.label">E-Mail</div>
-                <div class="contact-info-value"><a href="mailto:info@ak-automobile.de">info@ak-automobile.de</a></div>
+              <div class="contact-info-card">
+                <svg class="contact-info-icon" aria-hidden="true"><use href="#i-mail"/></svg>
+                <div>
+                  <div class="contact-info-label" data-i18n="contact.email.label">E-Mail</div>
+                  <div class="contact-info-value"><a href="mailto:info@ak-automobile.de">info@ak-automobile.de</a></div>
+                </div>
               </div>
-            </div>
-            <div class="contact-info-card">
-              <div class="contact-info-icon">&#x1F552;</div>
-              <div>
-                <div class="contact-info-label" data-i18n="contact.hours.label">Öffnungszeiten</div>
-                <div class="contact-info-value">
-                  <span data-i18n="contact.hours.weekday">Mo – Fr: 9:00 – 18:00</span><br>
-                  <span data-i18n="contact.hours.saturday">Sa: 10:00 – 14:00</span><br>
-                  <span data-i18n="contact.hours.sunday">So: Geschlossen</span>
+              <div class="contact-info-card">
+                <svg class="contact-info-icon" aria-hidden="true"><use href="#i-clock"/></svg>
+                <div>
+                  <div class="contact-info-label" data-i18n="contact.hours.label">Öffnungszeiten</div>
+                  <div class="contact-info-value">
+                    <span data-i18n="contact.hours.weekday">Mo – Fr: 9:00 – 18:00</span><br>
+                    <span data-i18n="contact.hours.saturday">Sa: 10:00 – 14:00</span><br>
+                    <span data-i18n="contact.hours.sunday">So: Geschlossen</span>
+                  </div>
+                  <div class="open-status" id="openStatus"></div>
                 </div>
               </div>
             </div>
 
-            <div class="contact-map">
-              <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9880!2d9.5917!3d52.0667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b95e8c8e0a0001%3A0x4236659f00e77f0!2s31020%20Salzhemmendorf!5e0!3m2!1sde!2sde!4v1710000000000!5m2!1sde!2sde"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="AK Automobile Standort — 31020 Salzhemmendorf">
-              </iframe>
+            <!-- Karte: lädt erst nach Klick (DSGVO) -->
+            <div class="contact-map" id="contactMap"
+                 data-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d9880!2d9.5917!3d52.0667!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47b95e8c8e0a0001%3A0x4236659f00e77f0!2s31020%20Salzhemmendorf!5e0!3m2!1sde!2sde!4v1710000000000!5m2!1sde!2sde">
+              <div class="map-placeholder">
+                <svg class="ico ico-lg" aria-hidden="true"><use href="#i-pin"/></svg>
+                <p data-i18n="map.text">Mit dem Laden der Karte werden Daten an Google übertragen.</p>
+                <div class="map-actions">
+                  <button type="button" class="btn btn-primary btn-sm" id="mapLoad" data-i18n="map.load">Karte laden</button>
+                  <a class="btn btn-outline btn-sm" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=Hauptstra%C3%9Fe+12%2C+31020+Salzhemmendorf" data-i18n="map.route">Route planen</a>
+                </div>
+              </div>
             </div>
           </div>
 
           <div class="contact-form-wrapper fade-up">
             <form id="contactForm" action="https://formspree.io/f/xyzgobpr" method="POST">
-              <!-- Honeypot -->
-              <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off">
-
+              <input type="text" name="_gotcha" class="form-honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label" for="name" data-i18n="contact.form.name">Name</label>
-                  <input type="text" id="name" name="name" class="form-input" required
+                  <input type="text" id="name" name="name" class="form-input" required autocomplete="name"
                          data-i18n-placeholder="contact.form.name.ph" placeholder="Ihr Name">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="email" data-i18n="contact.form.email">E-Mail</label>
-                  <input type="email" id="email" name="email" class="form-input" required
+                  <input type="email" id="email" name="email" class="form-input" required autocomplete="email"
                          data-i18n-placeholder="contact.form.email.ph" placeholder="ihre@email.com">
                 </div>
               </div>
-
               <div class="form-row">
                 <div class="form-group">
                   <label class="form-label" for="phone" data-i18n="contact.form.phone">Telefon</label>
-                  <input type="tel" id="phone" name="phone" class="form-input"
+                  <input type="tel" id="phone" name="phone" class="form-input" autocomplete="tel"
                          data-i18n-placeholder="contact.form.phone.ph" placeholder="+49 ...">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="subject" data-i18n="contact.form.subject">Betreff</label>
                   <select id="subject" name="subject" class="form-input">
                     <option value="buy" data-i18n="contact.form.subject.buy">Fahrzeuganfrage</option>
+                    <option value="testdrive" data-i18n="contact.form.subject.testdrive">Probefahrt vereinbaren</option>
                     <option value="sell" data-i18n="contact.form.subject.sell">Auto verkaufen</option>
+                    <option value="finance" data-i18n="contact.form.subject.finance">Finanzierung</option>
                     <option value="general" data-i18n="contact.form.subject.general">Allgemeine Frage</option>
                   </select>
                 </div>
               </div>
-
               <div class="form-group">
                 <label class="form-label" for="vehicle" data-i18n="contact.form.vehicle">Fahrzeug von Interesse</label>
                 <select id="vehicle" name="vehicle" class="form-input">
@@ -418,14 +622,12 @@
                   <option value="other" data-i18n="contact.form.vehicle.other">Andere / Allgemein</option>
                 </select>
               </div>
-
               <div class="form-group">
                 <label class="form-label" for="message" data-i18n="contact.form.message">Nachricht</label>
                 <textarea id="message" name="message" class="form-input" rows="4"
                           data-i18n-placeholder="contact.form.message.ph" placeholder="Ihre Nachricht..."></textarea>
               </div>
-
-              <button type="submit" class="btn btn-primary" style="width: 100%;" data-i18n="contact.form.submit">Nachricht senden</button>
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="contact.form.submit">Nachricht senden</button>
               <p class="form-disclaimer" data-i18n="contact.form.disclaimer">Ihre Daten werden vertraulich behandelt und nur zur Bearbeitung Ihrer Anfrage verwendet.</p>
             </form>
           </div>
@@ -437,43 +639,46 @@
   <!-- Footer -->
   <footer class="footer">
     <div class="container">
+      <div class="footer-cta">
+        <div>
+          <h2 data-i18n="footer.cta.title">Bereit für Ihr nächstes Auto?</h2>
+          <p data-i18n="footer.cta.text">Kommen Sie vorbei, rufen Sie an oder schreiben Sie uns – wir nehmen uns Zeit für Sie.</p>
+        </div>
+        <div class="footer-cta-btns">
+          <a href="tel:+495153123456" class="btn btn-primary"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> <span data-i18n="footer.cta.call">Jetzt anrufen</span></a>
+          <a href="#vehicles" class="btn btn-ghost" data-i18n="hero.btn.vehicles">Fahrzeuge ansehen</a>
+        </div>
+      </div>
       <div class="footer-grid">
         <div>
-          <div class="footer-logo">
-            <img src="favicon.svg" alt="" width="32" height="32">
-            AK Automobile
-          </div>
+          <div class="footer-logo"><img src="assets/logo-light.svg" alt="AK Automobile" width="220" height="46"></div>
           <p class="footer-tagline" data-i18n="footer.tagline">Ihr zuverlässiger Gebrauchtwagen-Experte</p>
-          <p style="font-size: 0.85rem; color: rgba(255,255,255,0.5);">
-            Hauptstraße 12<br>
-            31020 Salzhemmendorf<br>
-            <a href="tel:+495153123456" style="color: rgba(255,255,255,0.6);">+49 5153 123456</a>
-          </p>
+          <p class="footer-address">Hauptstraße 12<br>31020 Salzhemmendorf<br><a href="tel:+495153123456">+49 5153 123456</a></p>
         </div>
         <div>
-          <h4 class="footer-col-title" data-i18n="footer.col.links">Schnelllinks</h4>
+          <h3 class="footer-col-title" data-i18n="footer.col.links">Schnelllinks</h3>
           <ul class="footer-links">
             <li><a href="#vehicles" data-i18n="footer.link.vehicles">Fahrzeuge</a></li>
+            <li><a href="#selling" data-i18n="footer.link.selling">Auto verkaufen</a></li>
+            <li><a href="#finance" data-i18n="nav.finance">Finanzierung</a></li>
             <li><a href="#about" data-i18n="footer.link.about">Über uns</a></li>
             <li><a href="#benefits" data-i18n="footer.link.benefits">Vorteile</a></li>
-            <li><a href="#selling" data-i18n="footer.link.selling">Auto verkaufen</a></li>
             <li><a href="#contact" data-i18n="footer.link.contact">Kontakt</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="footer-col-title" data-i18n="footer.col.legal">Rechtliches</h4>
+          <h3 class="footer-col-title" data-i18n="footer.col.legal">Rechtliches</h3>
           <ul class="footer-links">
             <li><a href="datenschutz.html" data-i18n="footer.link.privacy">Datenschutz</a></li>
-            <li><a href="#" data-i18n="footer.link.terms">AGB</a></li>
             <li><a href="impressum.html" data-i18n="footer.link.imprint">Impressum</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="footer-col-title" data-i18n="contact.hours.label">Öffnungszeiten</h4>
-          <ul class="footer-links">
-            <li><span data-i18n="contact.hours.weekday" style="color: rgba(255,255,255,0.6);">Mo – Fr: 9:00 – 18:00</span></li>
-            <li><span data-i18n="contact.hours.saturday" style="color: rgba(255,255,255,0.6);">Sa: 10:00 – 14:00</span></li>
-            <li><span data-i18n="contact.hours.sunday" style="color: rgba(255,255,255,0.6);">So: Geschlossen</span></li>
+          <h3 class="footer-col-title" data-i18n="contact.hours.label">Öffnungszeiten</h3>
+          <ul class="footer-links footer-hours">
+            <li><span data-i18n="contact.hours.weekday">Mo – Fr: 9:00 – 18:00</span></li>
+            <li><span data-i18n="contact.hours.saturday">Sa: 10:00 – 14:00</span></li>
+            <li><span data-i18n="contact.hours.sunday">So: Geschlossen</span></li>
           </ul>
         </div>
       </div>
@@ -483,7 +688,7 @@
     </div>
   </footer>
 
-  <!-- Vehicle Modal -->
+  <!-- Fahrzeug-Detailfenster -->
   <div class="modal" id="vehicleModal" role="dialog" aria-modal="true" aria-label="Fahrzeugdetails">
     <div class="modal-overlay"></div>
     <div class="modal-container">
@@ -492,28 +697,48 @@
     </div>
   </div>
 
-  <!-- WhatsApp Float Button -->
+  <!-- WhatsApp -->
   <a href="https://wa.me/495153123456?text=Hallo%20AK%20Automobile%2C%20ich%20interessiere%20mich%20f%C3%BCr%20ein%20Fahrzeug."
      class="whatsapp-float" target="_blank" rel="noopener" aria-label="WhatsApp Kontakt">
-    <svg viewBox="0 0 24 24" width="28" height="28" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <svg viewBox="0 0 24 24" width="28" height="28" fill="white" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
   </a>
 
-  <!-- Back to Top -->
   <button class="back-to-top" id="backToTop" aria-label="Nach oben scrollen">&#x2191;</button>
 
-  <!-- Mobile CTA Bar -->
+  <!-- Mobile Aktionsleiste -->
   <div class="mobile-cta" id="mobileCTA">
-    <a href="tel:+495153123456" class="mobile-cta-btn mobile-cta-phone">&#x1F4DE; Anrufen</a>
-    <a href="#contact" class="mobile-cta-btn mobile-cta-contact">&#x2709; Anfrage</a>
+    <a href="tel:+495153123456" class="mobile-cta-btn mobile-cta-phone"><svg class="ico" aria-hidden="true"><use href="#i-phone"/></svg> <span data-i18n="mobile.call">Anrufen</span></a>
+    <a href="#contact" class="mobile-cta-btn mobile-cta-contact"><svg class="ico" aria-hidden="true"><use href="#i-mail"/></svg> <span data-i18n="mobile.inquiry">Anfrage</span></a>
   </div>
 
-  <!-- Scripts -->
+  <!-- Icon-Sammlung -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-euro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"/></symbol>
+    <symbol id="i-truck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 3h15v13H1zM16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2"/><path d="M1 10h22"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m17 1 4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><path d="m7 23-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></symbol>
+    <symbol id="i-hand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-gauge" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 14 16 10"/><path d="M3.3 19a10 10 0 1 1 17.4 0"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-fuel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18M3 22h12M6 9h6M15 12h2a2 2 0 0 1 2 2v3a2 2 0 0 0 4 0V9l-4-4"/></symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9z"/></symbol>
+  </svg>
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="js/cookie-consent.js"></script>
   <script src="js/vehicles.js"></script>
   <script src="js/supabase-client.js"></script>
   <script src="js/vehicle-modal.js"></script>
   <script src="js/i18n.js"></script>
+  <script src="js/i18n-extra.js"></script>
+  <script src="js/extras.js"></script>
   <script src="js/main.js"></script>
 </body>
 </html>

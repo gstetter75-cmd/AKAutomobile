@@ -3,29 +3,21 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0E1726">
   <title>Datenschutzerklärung — AK Automobile</title>
   <meta name="robots" content="noindex">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
-  <style>
-    .legal-page { padding: 120px 0 80px; min-height: 100vh; }
-    .legal-page h1 { font-size: 2rem; font-weight: 800; margin-bottom: 24px; color: var(--gray-900); }
-    .legal-page h2 { font-size: 1.2rem; font-weight: 700; margin: 24px 0 8px; color: var(--gray-900); }
-    .legal-page h3 { font-size: 1rem; font-weight: 600; margin: 16px 0 6px; color: var(--gray-800); }
-    .legal-page p, .legal-page li { color: var(--gray-700); line-height: 1.8; margin-bottom: 8px; }
-    .legal-back { display: inline-flex; align-items: center; gap: 6px; margin-bottom: 24px; color: var(--accent); font-weight: 600; }
-  </style>
 </head>
 <body>
-  <nav class="navbar scrolled" style="box-shadow: var(--shadow-md);">
+  <nav class="navbar scrolled">
     <div class="nav-container">
-      <a href="index.html" class="nav-logo">
-        <img src="favicon.svg" alt="" width="36" height="36">
-        AK Automobile
+      <a href="index.html" class="nav-logo" aria-label="AK Automobile – zur Startseite">
+        <img src="assets/logo.svg" alt="AK Automobile" width="191" height="40" class="nav-logo-img">
       </a>
+      <div class="nav-actions" style="margin-left:auto">
+        <a href="index.html#contact" class="btn btn-primary btn-sm">Kontakt</a>
+      </div>
     </div>
   </nav>
 
@@ -49,8 +41,8 @@
       <p>
         Beim Aufrufen unserer Website werden durch den Browser automatisch Informationen
         an den Server gesendet. Diese Informationen werden temporär in einem sog. Logfile
-        gespeichert. Die Website wird über GitHub Pages gehostet. Es gelten zusätzlich die
-        <a href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement" target="_blank">Datenschutzbestimmungen von GitHub</a>.
+        gespeichert. Die Website wird bei Netlify gehostet (Netlify, Inc., San Francisco, USA). Es gelten zusätzlich die
+        <a href="https://www.netlify.com/privacy/" target="_blank" rel="noopener">Datenschutzbestimmungen von Netlify</a>.
       </p>
 
       <h3>b) Bei Nutzung des Kontaktformulars</h3>
@@ -59,7 +51,28 @@
         (Name, E-Mail, Telefon, Nachricht) zum Zwecke der Bearbeitung Ihrer Anfrage
         bei uns gespeichert. Die Daten werden in einer Datenbank bei
         <a href="https://supabase.com/privacy" target="_blank">Supabase</a> (Server in Frankfurt, EU)
-        gespeichert. Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO.
+        gespeichert. Ist die Datenbank nicht erreichbar, wird die Anfrage ersatzweise über den
+        Formulardienst <a href="https://formspree.io/legal/privacy-policy" target="_blank" rel="noopener">Formspree</a>
+        an uns weitergeleitet. Das gilt auch für das Formular „Kostenlose Bewertung“ (Autoankauf).
+        Die Verarbeitung erfolgt auf Grundlage von Art. 6 Abs. 1 lit. b DSGVO.
+      </p>
+
+      <h3>c) Schriftarten, Bilder und Skripte</h3>
+      <p>
+        Die Schriftarten dieser Website werden lokal von unserem Server geladen; es besteht keine
+        Verbindung zu Google Fonts. Fahrzeug- und Beispielbilder werden teilweise vom Bilddienst
+        Pexels (pexels.com) geladen, die Datenbank-Bibliothek von jsDelivr (cdn.jsdelivr.net). Dabei
+        wird Ihre IP-Adresse an den jeweiligen Anbieter übermittelt (Art. 6 Abs. 1 lit. f DSGVO,
+        berechtigtes Interesse an einer schnellen und zuverlässigen Darstellung).
+      </p>
+
+      <h3>d) Google Maps</h3>
+      <p>
+        Die Karte auf unserer Kontaktseite wird erst geladen, wenn Sie auf „Karte laden“ klicken
+        (oder im Cookie-Hinweis „Alle akzeptieren“ wählen). Erst dann werden Daten, insbesondere Ihre
+        IP-Adresse, an Google Ireland Ltd. bzw. Google LLC übertragen (Art. 6 Abs. 1 lit. a DSGVO).
+        Ihre Entscheidung speichern wir im lokalen Speicher Ihres Browsers. Weitere Informationen:
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Datenschutzerklärung von Google</a>.
       </p>
 
       <h2>3. Weitergabe von Daten</h2>
@@ -80,6 +93,7 @@
       <ul>
         <li>Spracheinstellung (Deutsch/Englisch)</li>
         <li>Cookie-Consent-Entscheidung</li>
+        <li>Ihre Zustimmung zum Laden der Google-Karte</li>
       </ul>
       <p>
         Es werden keine Tracking-Cookies eingesetzt. Es findet kein Profiling statt.
@@ -98,13 +112,22 @@
 
       <h2>6. Auftragsverarbeiter</h2>
       <p>
-        <strong>GitHub Inc.</strong> — Hosting der Website (GitHub Pages)<br>
+        <strong>Netlify, Inc.</strong> — Hosting der Website<br>
+        <strong>Formspree, Inc.</strong> — Ersatzweg für Formular-Nachrichten<br>
         <strong>Supabase Inc.</strong> — Datenbank und Authentifizierung (Server: Frankfurt, EU)
       </p>
 
       <h2>7. Aktualität dieser Datenschutzerklärung</h2>
-      <p>Stand: März 2026</p>
+      <p>Stand: Dezember 2026</p>
     </div>
   </main>
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="border-top:none;padding-top:32px;display:flex;gap:24px;flex-wrap:wrap;justify-content:space-between">
+        <span>&copy; 2026 AK Automobile · Hauptstraße 12 · 31020 Salzhemmendorf</span>
+        <span><a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>

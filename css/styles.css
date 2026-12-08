@@ -417,6 +417,8 @@ textarea.form-input { resize: vertical; min-height: 120px; }
 .modal-finance { border: 1px solid var(--line); background: var(--paper) !important; border-radius: 12px !important; }
 .modal-footer { margin-top: 20px; }
 .modal-cta { width: 100%; }
+.modal-footer-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px; }
+.modal-share-status { font-size: .85rem; font-weight: 700; color: var(--green); text-align: center; margin-top: 6px; min-height: 1em; word-break: break-all; }
 
 /* ---------- Schwebende Elemente ---------- */
 .whatsapp-float { position: fixed; right: 22px; bottom: 22px; z-index: 900; width: 58px; height: 58px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 10px 28px rgba(37,211,102,.45); transition: transform .25s var(--ease-out); }

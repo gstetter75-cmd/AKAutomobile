@@ -90,8 +90,8 @@ async function renderSettings(container) {
           <div class="form-group">
             <label class="form-label">Website-URL</label>
             <div style="display: flex; gap: 8px;">
-              <input type="text" class="form-input" value="https://gstetter75-cmd.github.io/AKAutomobile/" readonly style="background: var(--gray-100);">
-              <a href="https://gstetter75-cmd.github.io/AKAutomobile/" target="_blank" class="btn btn-outline" style="white-space: nowrap;">Öffnen</a>
+              <input type="text" class="form-input" value="https://ak-automobile.netlify.app/" readonly style="background: var(--gray-100);">
+              <a href="https://ak-automobile.netlify.app/" target="_blank" class="btn btn-outline" style="white-space: nowrap;">Öffnen</a>
             </div>
           </div>
           <div class="form-group">

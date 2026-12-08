@@ -25,52 +25,72 @@ document.addEventListener('DOMContentLoaded', async () => {
   initCookieConsent();
   initBackToTop();
   initMobileCTA();
+  if (typeof initExtras === 'function') initExtras();
 });
 
 /* ---------- Vehicle Card Rendering ---------- */
+function monthlyRateFor(price, months = 60, apr = 0.0499) {
+  const r = apr / 12;
+  return (price * r) / (1 - Math.pow(1 + r, -months));
+}
+
+function parseKm(mileage) {
+  return parseInt(String(mileage).replace(/\D/g, ''), 10) || 0;
+}
+
 function initVehicleCards() {
   const grid = document.getElementById('vehiclesGrid');
   const vehicleSelect = document.getElementById('vehicle');
+  const lang = document.documentElement.getAttribute('lang') || 'de';
 
   if (grid && typeof vehicleData !== 'undefined') {
-    vehicleData.forEach(v => {
-      const badgeHtml = v.badge ? `<span class="vehicle-badge">${v.badge}</span>` : '';
-      const card = document.createElement('div');
+    vehicleData.forEach((v, index) => {
+      const badgeHtml = v.badge ? `<span class="vehicle-badge${v.reserved ? ' is-reserved' : ''}">${v.badge}</span>` : '';
+      const fuel = v.fuel || v.specs.fuel;
+      const rate = Math.round(monthlyRateFor(v.price));
+      const card = document.createElement('article');
       card.className = 'vehicle-card fade-up';
       card.setAttribute('data-vehicle-id', v.id);
       card.setAttribute('data-category', v.category);
+      card.setAttribute('data-brand', v.brand);
+      card.setAttribute('data-fuel', fuel);
+      card.setAttribute('data-price', v.price);
+      card.setAttribute('data-year', v.year);
+      card.setAttribute('data-km', parseKm(v.mileage));
+      card.setAttribute('data-order', index);
+      card.setAttribute('tabindex', '0');
+      card.setAttribute('aria-label', `${v.name}, ${formatPrice(v.price)}`);
 
       card.innerHTML = `
         <div class="vehicle-card-image">
           ${badgeHtml}
-          <img src="${v.images[0]}"
-               alt="${v.name}"
-               width="400" height="267"
-               loading="lazy">
+          <img src="${v.images[0]}" alt="${v.name}" width="400" height="267" loading="lazy">
         </div>
         <div class="vehicle-card-body">
           <div class="vehicle-card-brand">${v.brand}</div>
           <h3 class="vehicle-card-name">${v.model}</h3>
-          <div class="vehicle-card-specs">
-            <span class="vehicle-card-spec">${v.year}</span>
-            <span class="vehicle-card-spec-dot">&middot;</span>
-            <span class="vehicle-card-spec">${v.mileage}</span>
-            <span class="vehicle-card-spec-dot">&middot;</span>
-            <span class="vehicle-card-spec">${v.specs.hp} PS</span>
-            <span class="vehicle-card-spec-dot">&middot;</span>
-            <span class="vehicle-card-spec">${v.fuel || v.specs.fuel}</span>
-          </div>
+          <ul class="vehicle-card-specs">
+            <li class="vehicle-card-spec"><svg class="ico" aria-hidden="true"><use href="#i-cal"/></svg>${v.year}</li>
+            <li class="vehicle-card-spec"><svg class="ico" aria-hidden="true"><use href="#i-gauge"/></svg>${v.mileage}</li>
+            <li class="vehicle-card-spec"><svg class="ico" aria-hidden="true"><use href="#i-bolt"/></svg>${v.specs.hp} PS</li>
+            <li class="vehicle-card-spec"><svg class="ico" aria-hidden="true"><use href="#i-fuel"/></svg>${fuel}</li>
+          </ul>
           <div class="vehicle-card-footer">
-            <span class="vehicle-card-price">${formatPrice(v.price)}</span>
+            <div>
+              <span class="vehicle-card-price">${formatPrice(v.price)}</span>
+              <span class="vehicle-card-rate">${lang === 'de' ? 'oder ab' : 'or from'} ${formatPrice(rate)} ${lang === 'de' ? '/ Monat*' : '/ month*'}</span>
+            </div>
             <span class="vehicle-card-btn">Details &rarr;</span>
           </div>
         </div>
       `;
+      card.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); card.click(); }
+      });
       grid.appendChild(card);
     });
   }
 
-  // Populate vehicle select in contact form
   if (vehicleSelect && typeof vehicleData !== 'undefined') {
     vehicleData.forEach(v => {
       const option = document.createElement('option');
@@ -78,6 +98,11 @@ function initVehicleCards() {
       option.textContent = `${v.name} — ${formatPrice(v.price)}`;
       vehicleSelect.appendChild(option);
     });
+  }
+
+  const stock = document.getElementById('statStock');
+  if (stock && typeof vehicleData !== 'undefined' && vehicleData.length) {
+    stock.dataset.target = vehicleData.length;
   }
 }
 
@@ -234,53 +259,108 @@ function animateCounter(element, target, suffix) {
   requestAnimationFrame(update);
 }
 
-/* ---------- Vehicle Filters ---------- */
+/* ---------- Vehicle Filters, Search & Sort ---------- */
+const vehicleFilterState = { category: 'all', brand: '', fuel: '', maxPrice: 0, sort: 'new' };
+
 function initVehicleFilters() {
   const filterBtns = document.querySelectorAll('.filter-btn');
   const grid = document.getElementById('vehiclesGrid');
+  if (!grid) return;
 
-  if (!filterBtns.length || !grid) return;
-
-  // Create empty state element
   const emptyState = document.createElement('div');
   emptyState.className = 'vehicles-empty';
+  emptyState.id = 'vehiclesEmpty';
   emptyState.style.display = 'none';
-  const lang = document.documentElement.getAttribute('lang') || 'de';
-  emptyState.innerHTML = `<p>${lang === 'de' ? 'Keine Fahrzeuge in dieser Kategorie gefunden.' : 'No vehicles found in this category.'}</p>`;
-  grid.parentElement.appendChild(emptyState);
+  grid.parentElement.insertBefore(emptyState, grid.nextSibling);
 
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
-      const filter = btn.dataset.filter;
-      const cards = grid.querySelectorAll('.vehicle-card');
-
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-
-      let visibleCount = 0;
-
-      cards.forEach(card => {
-        const category = card.dataset.category;
-        if (filter === 'all' || category === filter) {
-          visibleCount++;
-          card.classList.remove('hidden');
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(16px)';
-          requestAnimationFrame(() => {
-            card.style.transition = 'opacity 0.4s ease, transform 0.4s ease';
-            card.style.opacity = '1';
-            card.style.transform = 'translateY(0)';
-          });
-        } else {
-          card.style.opacity = '0';
-          card.style.transform = 'translateY(16px)';
-          setTimeout(() => card.classList.add('hidden'), 300);
-        }
-      });
-
-      emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+      setVehicleFilter({ category: btn.dataset.filter });
     });
   });
+
+  const sort = document.getElementById('vehicleSort');
+  if (sort) sort.addEventListener('change', () => setVehicleFilter({ sort: sort.value }));
+}
+
+function setVehicleFilter(patch) {
+  Object.assign(vehicleFilterState, patch);
+  applyVehicleFilters();
+}
+
+function countVehicles(state) {
+  if (typeof vehicleData === 'undefined') return 0;
+  return vehicleData.filter(v => vehicleMatches(v, state)).length;
+}
+
+function vehicleMatches(v, s) {
+  const fuel = v.fuel || (v.specs && v.specs.fuel) || '';
+  if (s.category && s.category !== 'all' && v.category !== s.category) return false;
+  if (s.brand && v.brand !== s.brand) return false;
+  if (s.fuel && fuel !== s.fuel) return false;
+  if (s.maxPrice && v.price > s.maxPrice) return false;
+  return true;
+}
+
+function applyVehicleFilters() {
+  const grid = document.getElementById('vehiclesGrid');
+  if (!grid) return;
+  const s = vehicleFilterState;
+  const lang = document.documentElement.getAttribute('lang') || 'de';
+  const cards = Array.from(grid.querySelectorAll('.vehicle-card'));
+
+  document.querySelectorAll('.filter-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.filter === (s.category || 'all'));
+  });
+
+  const sorters = {
+    'new': (a, b) => a.dataset.order - b.dataset.order,
+    'price-asc': (a, b) => a.dataset.price - b.dataset.price,
+    'price-desc': (a, b) => b.dataset.price - a.dataset.price,
+    'km-asc': (a, b) => a.dataset.km - b.dataset.km,
+    'year-desc': (a, b) => b.dataset.year - a.dataset.year
+  };
+  cards.sort(sorters[s.sort] || sorters.new).forEach(c => grid.appendChild(c));
+
+  let visibleCount = 0;
+  cards.forEach(card => {
+    const v = getVehicleById(card.dataset.vehicleId);
+    const show = v ? vehicleMatches(v, s) : true;
+    if (show) {
+      visibleCount++;
+      card.classList.remove('hidden');
+      card.classList.add('visible');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  const emptyState = document.getElementById('vehiclesEmpty');
+  if (emptyState) {
+    emptyState.innerHTML = `<p>${lang === 'de' ? 'Keine passenden Fahrzeuge gefunden.' : 'No matching vehicles found.'}</p>
+      <button type="button" class="btn btn-outline btn-sm" id="resetFilters">${lang === 'de' ? 'Filter zurücksetzen' : 'Reset filters'}</button>`;
+    emptyState.style.display = visibleCount === 0 ? 'block' : 'none';
+    const reset = document.getElementById('resetFilters');
+    if (reset) reset.onclick = () => setVehicleFilter({ category: 'all', brand: '', fuel: '', maxPrice: 0 });
+  }
+
+  // Chips for active quick-search filters
+  const chips = document.getElementById('activeFilters');
+  if (chips) {
+    const parts = [];
+    if (s.brand) parts.push(['brand', s.brand]);
+    if (s.fuel) parts.push(['fuel', s.fuel]);
+    if (s.maxPrice) parts.push(['maxPrice', (lang === 'de' ? 'bis ' : 'up to ') + formatPrice(s.maxPrice)]);
+    chips.hidden = parts.length === 0;
+    chips.innerHTML = parts.map(([k, label]) =>
+      `<button type="button" class="filter-chip" data-clear="${k}" aria-label="${label} entfernen">${label} <span aria-hidden="true">&times;</span></button>`
+    ).join('');
+    chips.querySelectorAll('[data-clear]').forEach(btn => {
+      btn.onclick = () => setVehicleFilter({ [btn.dataset.clear]: btn.dataset.clear === 'maxPrice' ? 0 : '' });
+    });
+  }
+
+  if (typeof updateQuickSearchCount === 'function') updateQuickSearchCount();
 }
 
 /* ---------- Contact Form ---------- */

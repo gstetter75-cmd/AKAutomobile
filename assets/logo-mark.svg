@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" role="img" aria-label="AK Automobile">
+  <rect width="100" height="100" rx="24" fill="#0E1726"/>
+  <g transform="translate(51 50) skewX(-10) translate(-51 -50)">
+    <path fill="#FFFFFF" d="M14 72 L26 28 H37 L49 72 H38.6 L31.5 43.5 L24.4 72 Z"/>
+    <path fill="#FFFFFF" d="M53 28 H63.5 V72 H53 Z M63.5 47 L76 28 H88 L71.5 51 L88.5 72 H76.5 L63.5 56 Z"/>
+    <path fill="#F05A28" stroke="#0E1726" stroke-width="3.5" paint-order="stroke" d="M10 57.5 H92 L90.8 63 H8.8 Z"/>
+  </g>
+</svg>

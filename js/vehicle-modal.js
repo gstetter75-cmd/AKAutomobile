@@ -35,6 +35,9 @@ function initVehicleModal() {
 
     renderModal(vehicle);
 
+    // Teilbarer Link: #auto-<id> in der Adresszeile
+    try { history.replaceState(null, '', '#auto-' + encodeURIComponent(vehicle.id)); } catch (e) {}
+
     modal.classList.add('active');
     document.body.style.overflow = 'hidden';
 
@@ -53,6 +56,9 @@ function initVehicleModal() {
 
   function closeModal() {
     modal.classList.remove('active');
+    if (location.hash.indexOf('#auto-') === 0) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
     document.body.style.overflow = '';
 
     if (previousFocus) {
@@ -138,7 +144,12 @@ function initVehicleModal() {
             </div>
           </div>
           <div class="modal-footer">
-            <a href="#contact" class="btn btn-primary modal-cta" id="modalContactBtn">${contactText}</a>
+            <a href="#contact" class="btn btn-primary modal-cta" id="modalTestdriveBtn">${lang === 'de' ? 'Probefahrt anfragen' : 'Book a test drive'}</a>
+            <div class="modal-footer-row">
+              <a href="#contact" class="btn btn-outline btn-sm" id="modalContactBtn">${contactText}</a>
+              <button type="button" class="btn btn-outline btn-sm" id="modalShareBtn">${lang === 'de' ? 'Link teilen' : 'Share link'}</button>
+            </div>
+            <p class="modal-share-status" id="modalShareStatus" role="status"></p>
           </div>
         </div>
       </div>
@@ -165,29 +176,58 @@ function initVehicleModal() {
       });
     });
 
-    // Contact button: close modal and scroll to form
-    const contactBtn = document.getElementById('modalContactBtn');
-    if (contactBtn) {
-      contactBtn.addEventListener('click', (e) => {
-        e.preventDefault();
-        closeModal();
-
-        const vehicleSelect = document.getElementById('vehicle');
-        if (vehicleSelect) {
-          const option = Array.from(vehicleSelect.options).find(
-            o => o.value === vehicle.id || o.text.includes(vehicle.model)
-          );
-          if (option) vehicleSelect.value = option.value;
-        }
-
-        const contact = document.getElementById('contact');
-        if (contact) {
-          setTimeout(() => {
-            contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          }, 300);
-        }
-      });
+    // Anfrage- und Probefahrt-Knopf: Formular vorausfüllen und hinscrollen
+    function goToContact(subject) {
+      closeModal();
+      const vehicleSelect = document.getElementById('vehicle');
+      if (vehicleSelect) {
+        const option = Array.from(vehicleSelect.options).find(
+          o => o.value === vehicle.id || o.text.includes(vehicle.model)
+        );
+        if (option) vehicleSelect.value = option.value;
+      }
+      const subjectSelect = document.getElementById('subject');
+      if (subjectSelect) subjectSelect.value = subject;
+      const message = document.getElementById('message');
+      if (message && subject === 'testdrive' && !message.value.trim()) {
+        message.value = lang === 'de'
+          ? `Ich möchte den ${vehicle.name} gerne Probe fahren. Mein Wunschtermin: `
+          : `I would like to test drive the ${vehicle.name}. Preferred date: `;
+      }
+      const contact = document.getElementById('contact');
+      if (contact) {
+        setTimeout(() => {
+          contact.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          const field = document.getElementById('name');
+          if (field) setTimeout(() => field.focus({ preventScroll: true }), 600);
+        }, 300);
+      }
     }
+
+    document.getElementById('modalContactBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToContact('buy');
+    });
+    document.getElementById('modalTestdriveBtn')?.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToContact('testdrive');
+    });
+
+    // Link teilen (Handy: Teilen-Menü, sonst Link kopieren)
+    document.getElementById('modalShareBtn')?.addEventListener('click', async () => {
+      const url = location.origin + location.pathname + '#auto-' + encodeURIComponent(vehicle.id);
+      const status = document.getElementById('modalShareStatus');
+      try {
+        if (navigator.share) {
+          await navigator.share({ title: `${vehicle.name} – AK Automobile`, url });
+          return;
+        }
+        await navigator.clipboard.writeText(url);
+        if (status) status.textContent = lang === 'de' ? 'Link kopiert!' : 'Link copied!';
+      } catch (err) {
+        if (status && err && err.name !== 'AbortError') status.textContent = url;
+      }
+    });
   }
 
   function setGalleryImage(index) {
@@ -207,6 +247,19 @@ function initVehicleModal() {
       thumb.classList.toggle('active', i === index);
     });
   }
+
+  // Direktlink #auto-<id> öffnet das Fahrzeug
+  function openFromHash() {
+    if (location.hash.indexOf('#auto-') !== 0) return;
+    const id = decodeURIComponent(location.hash.slice(6));
+    if (getVehicleById(id)) {
+      const card = document.querySelector(`[data-vehicle-id="${CSS.escape(id)}"]`);
+      if (card) card.scrollIntoView({ block: 'center' });
+      openModal(id);
+    }
+  }
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 
   // Close handlers
   if (modalClose) modalClose.addEventListener('click', closeModal);

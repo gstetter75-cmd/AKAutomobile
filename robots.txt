@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /dashboard/
 
-Sitemap: https://gstetter75-cmd.github.io/AKAutomobile/sitemap.xml
+Sitemap: https://ak-automobile.netlify.app/sitemap.xml
